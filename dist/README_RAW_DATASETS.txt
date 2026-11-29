@@ -1,7 +1,7 @@
 原始未处理数据集
 ================
 
-本页对应草稿 Release“基础数据集收集+处理x2”中的 CIFAKE_raw.zip 与 MIRAGE_raw.zip。
+本页对应 Release“基础数据集收集+处理x2”中的 CIFAKE_raw.zip 与 MIRAGE_raw.zip。
 这两个包只做原始文件归档，没有缩放、裁剪、去重或数据增强。
 
 一、CIFAKE_raw.zip
