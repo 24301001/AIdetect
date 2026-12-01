@@ -9,9 +9,15 @@ REAL, FAKE = 0, 1
 
 class CLIPDetector(nn.Layer):
     def __init__(self, backbone=None, head="linear", hidden_dim=256, dropout=0.2,
-                 feature_mode="projected", rine_dim=256, train_mode="frozen"):
+                 feature_mode="projected", rine_dim=256, train_mode="frozen",
+                 pretrained_path=None, adapter_layers=None, adapter_dim=64, layer=-1):
         super().__init__()
-        self.backbone = backbone if backbone is not None else CLIPBackbone(trainable=train_mode in ("partial", "full", "adapter"))
+        self.backbone = backbone if backbone is not None else CLIPBackbone(
+            pretrained_path=pretrained_path,
+            trainable=train_mode in ("partial", "full"),
+            adapter_layers=adapter_layers if train_mode == "adapter" else None,
+            adapter_dim=adapter_dim)
+        self.layer = layer
         self.feature_mode, self.head_type = feature_mode, head
         in_dim = 512 if feature_mode == "projected" else (768 if feature_mode in ("cls", "mean") else rine_dim)
         self.rine = RINEHead(input_dim=768, projection_dim=rine_dim) if feature_mode == "rine" else None
@@ -23,6 +29,10 @@ class CLIPDetector(nn.Layer):
             for p in self.backbone.parameters(): p.stop_gradient = True
             for block in self.backbone.blocks[-2:]:
                 for p in block.parameters(): p.stop_gradient = False
+            for name in ("ln_post", "projection"):
+                layer_module = getattr(self.backbone, name, None)
+                if isinstance(layer_module, nn.Layer):
+                    for p in layer_module.parameters(): p.stop_gradient = False
         elif train_mode == "full":
             for p in self.backbone.parameters(): p.stop_gradient = False
         elif train_mode == "adapter":

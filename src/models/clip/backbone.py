@@ -26,11 +26,14 @@ class TransformerBlock(nn.Layer):
 class CLIPBackbone(nn.Layer):
     """CLIP-shaped ViT-B/16. Local checkpoints must match this Paddle state dict."""
     def __init__(self, pretrained_path: Optional[str] = None, trainable: bool = False,
-                 adapter_layers: Optional[List[int]] = None, adapter_dim: int = 64):
+                 adapter_layers: Optional[List[int]] = None, adapter_dim: int = 64,
+                 image_size: int = 224):
         super().__init__()
         self.conv1 = nn.Conv2D(3, 768, 16, stride=16, bias_attr=False)
         self.class_embedding = self.create_parameter([1, 1, 768])
-        self.positional_embedding = self.create_parameter([1, 197, 768])
+        self.image_size = image_size
+        self.grid_size = image_size // 16
+        self.positional_embedding = self.create_parameter([1, self.grid_size * self.grid_size + 1, 768])
         self.ln_pre = nn.LayerNorm(768)
         self.blocks = nn.LayerList([TransformerBlock() for _ in range(12)])
         self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(768, adapter_dim) for i in (adapter_layers or [])})
@@ -51,6 +54,8 @@ class CLIPBackbone(nn.Layer):
                 p.stop_gradient = True
 
     def forward(self, images: paddle.Tensor, return_intermediate: bool = False):
+        if images.shape[1] != 3 or images.shape[2] != self.image_size or images.shape[3] != self.image_size:
+            raise ValueError("Expected images shaped [B,3,{0},{0}], got {1}".format(self.image_size, list(images.shape)))
         x = self.conv1(images).flatten(2).transpose([0, 2, 1])
         x = paddle.concat([self.class_embedding.expand([x.shape[0], 1, 768]), x], axis=1)
         x = self.ln_pre(x + self.positional_embedding)
