@@ -1,0 +1,11 @@
+id: C3
+model: layerwise
+layer: 11
+train_mode: frozen
+pretrained_path: null
+backbone_lr: 0.00001
+head_lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+epochs: 20
+seed: 42

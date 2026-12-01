@@ -17,7 +17,8 @@ def build_experiment(config_path):
     if model_name == "layerwise":
         model = LayerwiseProbe(layer=config.get("layer", -1), **options)
     else:
-        modes = {"linear": "projected", "mlp": "projected", "mean_fusion": "mean", "rine": "rine"}
+        modes = {"linear": "projected", "mlp": "projected", "mean_fusion": "mean",
+                 "rine": "rine", "adapter": "projected"}
         if model_name not in modes:
             raise ValueError("Unsupported CLIP model: {}".format(model_name))
         model = CLIPDetector(head="mlp" if model_name == "mlp" else "linear",

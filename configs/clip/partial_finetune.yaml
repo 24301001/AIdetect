@@ -1,0 +1,11 @@
+id: C8
+model: linear
+train_mode: partial
+train_last_blocks: 2
+pretrained_path: null
+backbone_lr: 0.00001
+head_lr: 0.001
+weight_decay: 0.01
+batch_size: 16
+epochs: 10
+seed: 42

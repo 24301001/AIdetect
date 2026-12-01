@@ -1,0 +1,10 @@
+id: C9
+model: linear
+train_mode: full
+pretrained_path: null
+backbone_lr: 0.000005
+head_lr: 0.001
+weight_decay: 0.01
+batch_size: 8
+epochs: 10
+seed: 42
