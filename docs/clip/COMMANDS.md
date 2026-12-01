@@ -24,10 +24,10 @@ history = trainer.fit(train_loader, validation_fn=lambda: evaluate(model, val_lo
 
 ```powershell
 python scripts/clip/train.py --config configs/clip/linear.yaml --dataset-factory project.data:build_loaders --output runs/clip-c1
-python scripts/clip/extract_features.py --dataset-factory project.data:build_feature_loader --split train --output features/train.npz
+python scripts/clip/extract_features.py --dataset-factory project.data:build_feature_loader --split train --feature-type projected --output features/train.npz
 ```
 
-训练工厂接收解析后的配置，返回 `(train_loader, validation_loader)`。缓存工厂接收命令参数，返回 `(frozen_model, loader, metadata)`。metadata 包含 `model_version` 与 `preprocess`。缓存命令拒绝任何含可训练参数的骨干。
+训练工厂接收解析后的配置，返回 `(train_loader, validation_loader)`。运行训练前，必须在 YAML 中将 `pretrained_path` 设为现有本地 Paddle checkpoint 路径；缺少该项时 CLI 会报错，不会用随机骨干启动正式训练。缓存工厂接收命令参数，返回 `(frozen_model, loader, metadata)`。metadata 包含 `model_version`、`preprocess` 和 `deterministic: true`。`--feature-type intermediate` 可缓存 `[N,12,768]` CLS 特征；默认 `projected` 缓存 `[N,512]`。缓存命令拒绝非确定性预处理和任何含可训练参数的骨干。
 
 ## 验证边界
 

@@ -2,7 +2,12 @@
 import argparse
 import importlib
 from pathlib import Path
+import sys
 import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from src.models.clip.factory import build_experiment
 from src.losses import SupervisedContrastiveLoss
@@ -22,6 +27,8 @@ def main():
     args = parser.parse_args()
 
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    if not config.get("pretrained_path"):
+        raise ValueError("Set pretrained_path to an existing local Paddle CLIP checkpoint before training")
     seed_everything(int(config.get("seed", 42)))
     model, optimizer, _ = build_experiment(args.config)
     train_loader, validation_loader = resolve_factory(args.dataset_factory)(config)

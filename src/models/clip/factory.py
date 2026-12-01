@@ -4,10 +4,11 @@ import yaml
 import paddle
 from .heads import CLIPDetector, LayerwiseProbe
 
-def build_experiment(config_path):
+def build_experiment(config_path, backbone=None):
     config = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))
     model_name = config.get("model", "linear")
-    options = dict(train_mode=config.get("train_mode", "frozen"),
+    options = dict(backbone=backbone,
+                   train_mode=config.get("train_mode", "frozen"),
                    pretrained_path=config.get("pretrained_path"),
                    adapter_layers=config.get("adapter_layers"),
                    adapter_dim=config.get("adapter_dim", 64),
@@ -26,8 +27,11 @@ def build_experiment(config_path):
     groups = model.backbone.parameter_groups(model.classifier,
                     config.get("backbone_lr", 1e-5), config.get("head_lr", 1e-3))
     if model.rine is not None:
-        groups.append({"params": [p for p in model.rine.parameters() if not p.stop_gradient],
+        classifier_parameters = {id(p) for p in model.classifier.parameters()}
+        groups.append({"params": [p for p in model.rine.parameters()
+                                   if not p.stop_gradient and id(p) not in classifier_parameters],
                        "learning_rate": config.get("head_lr", 1e-3)})
+    groups = [group for group in groups if group["params"]]
     if not any(group["params"] for group in groups):
         groups = [{"params": [p for p in model.parameters() if not p.stop_gradient],
                    "learning_rate": config.get("head_lr", 1e-3)}]

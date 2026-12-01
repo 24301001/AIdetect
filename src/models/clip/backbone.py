@@ -9,13 +9,19 @@ from paddle import nn
 import paddle.nn.functional as F
 
 
+class QuickGELU(nn.Layer):
+    """Activation used by the original OpenAI CLIP ViT feed-forward blocks."""
+    def forward(self, x: paddle.Tensor) -> paddle.Tensor:
+        return x * F.sigmoid(1.702 * x)
+
+
 class TransformerBlock(nn.Layer):
     def __init__(self, width: int = 768, heads: int = 12):
         super().__init__()
         self.ln_1 = nn.LayerNorm(width)
         self.attn = nn.MultiHeadAttention(width, heads)
         self.ln_2 = nn.LayerNorm(width)
-        self.mlp = nn.Sequential(nn.Linear(width, width * 4), nn.GELU(), nn.Linear(width * 4, width))
+        self.mlp = nn.Sequential(nn.Linear(width, width * 4), QuickGELU(), nn.Linear(width * 4, width))
 
     def forward(self, x: paddle.Tensor) -> paddle.Tensor:
         y = self.ln_1(x)
@@ -117,17 +123,33 @@ class TinyVisionBackbone(nn.Layer):
         super().__init__()
         if any(layer < 0 or layer >= 12 for layer in (adapter_layers or [])):
             raise ValueError("adapter_layers must contain indices from 0 through 11")
-        self.proj = nn.Linear(input_dim, projection_dim)
+        self.input_projection = nn.Linear(input_dim, width)
+        self.blocks = nn.LayerList([
+            nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width), nn.GELU())
+            for _ in range(12)
+        ])
+        self.ln_post = nn.LayerNorm(width)
+        self.projection = nn.Linear(width, projection_dim)
         self.width, self.projection_dim = width, projection_dim
-        self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(projection_dim, adapter_dim)
+        self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(width, adapter_dim)
                                       for i in (adapter_layers or [])})
 
     def forward(self, images, return_intermediate=False):
         b = images.shape[0]
         v = images.reshape([b, -1])
         v = F.pad(v, [0, max(0, 12-v.shape[1])])[:, :12]
-        feat = self.proj(v)
-        for adapter in self.adapters.values():
-            feat = adapter(feat)
-        layers = feat.mean(axis=-1, keepdim=True).tile([1, 12, self.width])
+        x = self.input_projection(v)
+        layers = []
+        for index, block in enumerate(self.blocks):
+            x = x + block(x)
+            key = "layer_{}".format(index)
+            if key in self.adapters:
+                x = self.adapters[key](x)
+            layers.append(x)
+        layers = paddle.stack(layers, axis=1)
+        feat = F.normalize(self.projection(self.ln_post(x)), axis=-1)
         return (feat, layers) if return_intermediate else feat
+
+    def parameter_groups(self, head: nn.Layer, backbone_lr: float, head_lr: float):
+        return [{"params": [p for p in self.parameters() if not p.stop_gradient], "learning_rate": backbone_lr},
+                {"params": [p for p in head.parameters() if not p.stop_gradient], "learning_rate": head_lr}]
