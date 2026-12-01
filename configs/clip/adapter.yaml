@@ -1,0 +1,6 @@
+id: C7
+model: linear
+train_mode: adapter
+adapter_layers: [8, 9, 10, 11]
+adapter_dim: 64
+pretrained_path: null

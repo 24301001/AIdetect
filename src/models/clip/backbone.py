@@ -1,0 +1,100 @@
+"""Offline PaddlePaddle CLIP ViT-B/16 vision encoder."""
+from __future__ import annotations
+
+import os
+from typing import Dict, List, Optional, Tuple
+
+import paddle
+from paddle import nn
+import paddle.nn.functional as F
+
+
+class TransformerBlock(nn.Layer):
+    def __init__(self, width: int = 768, heads: int = 12):
+        super().__init__()
+        self.ln_1 = nn.LayerNorm(width)
+        self.attn = nn.MultiHeadAttention(width, heads)
+        self.ln_2 = nn.LayerNorm(width)
+        self.mlp = nn.Sequential(nn.Linear(width, width * 4), nn.GELU(), nn.Linear(width * 4, width))
+
+    def forward(self, x: paddle.Tensor) -> paddle.Tensor:
+        y = self.ln_1(x)
+        x = x + self.attn(y, y, y)
+        return x + self.mlp(self.ln_2(x))
+
+
+class CLIPBackbone(nn.Layer):
+    """CLIP-shaped ViT-B/16. Local checkpoints must match this Paddle state dict."""
+    def __init__(self, pretrained_path: Optional[str] = None, trainable: bool = False,
+                 adapter_layers: Optional[List[int]] = None, adapter_dim: int = 64):
+        super().__init__()
+        self.conv1 = nn.Conv2D(3, 768, 16, stride=16, bias_attr=False)
+        self.class_embedding = self.create_parameter([1, 1, 768])
+        self.positional_embedding = self.create_parameter([1, 197, 768])
+        self.ln_pre = nn.LayerNorm(768)
+        self.blocks = nn.LayerList([TransformerBlock() for _ in range(12)])
+        self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(768, adapter_dim) for i in (adapter_layers or [])})
+        self.ln_post = nn.LayerNorm(768)
+        self.projection = self.create_parameter([768, 512])
+        if pretrained_path:
+            if not os.path.isfile(pretrained_path):
+                raise FileNotFoundError("Local Paddle CLIP checkpoint not found: {}. Supply a converted ViT-B/16 state dict.".format(pretrained_path))
+            state = paddle.load(pretrained_path)
+            if "state_dict" in state:
+                state = state["state_dict"]
+            missing, unexpected = self.set_state_dict(state, use_structured_name=True)
+            if missing or unexpected:
+                raise ValueError("Checkpoint mismatch. Missing={}, unexpected={}".format(missing, unexpected))
+        self.set_train(trainable)
+        if not trainable:
+            for p in self.parameters():
+                p.stop_gradient = True
+
+    def forward(self, images: paddle.Tensor, return_intermediate: bool = False):
+        x = self.conv1(images).flatten(2).transpose([0, 2, 1])
+        x = paddle.concat([self.class_embedding.expand([x.shape[0], 1, 768]), x], axis=1)
+        x = self.ln_pre(x + self.positional_embedding)
+        features = []
+        for i, block in enumerate(self.blocks):
+            x = block(x)
+            adapter_key = "layer_{}".format(i)
+            if adapter_key in self.adapters:
+                x = self.adapters[adapter_key](x)
+            features.append(x[:, 0, :])
+        cls = self.ln_post(x[:, 0, :])
+        projected = F.normalize(paddle.matmul(cls, self.projection), axis=-1)
+        if return_intermediate:
+            return projected, paddle.stack(features, axis=1)
+        return projected
+
+    def parameter_groups(self, head: nn.Layer, backbone_lr: float, head_lr: float):
+        return [{"params": [p for p in self.parameters() if not p.stop_gradient], "learning_rate": backbone_lr},
+                {"params": [p for p in head.parameters() if not p.stop_gradient], "learning_rate": head_lr}]
+
+
+class Adapter(nn.Layer):
+    def __init__(self, width: int = 768, bottleneck: int = 64):
+        super().__init__()
+        self.down = nn.Linear(width, bottleneck)
+        self.up = nn.Linear(bottleneck, width)
+        nn.initializer.Constant(0.0)(self.up.weight)
+        nn.initializer.Constant(0.0)(self.up.bias)
+
+    def forward(self, x):
+        return x + self.up(F.gelu(self.down(x)))
+
+
+class TinyVisionBackbone(nn.Layer):
+    """Injectable small backend for shape/gradient tests; never loads a real model."""
+    def __init__(self, input_dim: int = 12, width: int = 768, projection_dim: int = 512):
+        super().__init__()
+        self.proj = nn.Linear(input_dim, projection_dim)
+        self.width, self.projection_dim = width, projection_dim
+
+    def forward(self, images, return_intermediate=False):
+        b = images.shape[0]
+        v = images.reshape([b, -1])
+        v = F.pad(v, [0, max(0, 12-v.shape[1])])[:, :12]
+        feat = self.proj(v)
+        layers = feat.mean(axis=-1, keepdim=True).tile([1, 12, self.width])
+        return (feat, layers) if return_intermediate else feat

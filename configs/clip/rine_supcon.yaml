@@ -1,0 +1,8 @@
+id: C6
+model: rine
+projection_dim: 256
+train_mode: frozen
+loss: ce_supcon
+ce_weight: 1.0
+supcon_weight: 0.1
+temperature: 0.07

@@ -1,0 +1,12 @@
+id: C1
+model: linear
+backbone: clip_vit_b16
+pretrained_path: null
+train_mode: frozen
+input_size: 224
+batch_size: 32
+epochs: 20
+backbone_lr: 0.00001
+head_lr: 0.001
+weight_decay: 0.01
+seed: 42

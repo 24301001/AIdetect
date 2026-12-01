@@ -1,0 +1,9 @@
+id: C2
+model: mlp
+hidden_dim: 256
+dropout: 0.2
+train_mode: frozen
+pretrained_path: null
+batch_size: 32
+epochs: 20
+head_lr: 0.001

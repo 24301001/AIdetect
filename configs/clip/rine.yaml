@@ -1,0 +1,7 @@
+id: C5
+model: rine
+projection_dim: 256
+num_layers: 12
+train_mode: frozen
+loss: cross_entropy
+pretrained_path: null
