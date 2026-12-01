@@ -1,5 +1,5 @@
 models:
-  C3: {model: layerwise, layer: 11, train_mode: frozen}
+  C3: {model: layerwise, layer: 11, train_mode: frozen, pretrained_path: null}
   C4: {model: mean_fusion, train_mode: frozen}
   C8: {model: linear, train_mode: partial, train_last_blocks: 2}
   C9: {model: linear, train_mode: full}

@@ -7,3 +7,10 @@ def classification_metrics(labels, logits):
     return result
 def grouped_metrics(labels, logits, generator_ids):
     ids=np.asarray(generator_ids); return {str(k):classification_metrics(np.asarray(labels)[ids==k],np.asarray(logits)[ids==k]) for k in np.unique(ids)}
+
+def parameter_count(model, trainable_only=False):
+    """Count Paddle model parameters without creating tensors or running inference."""
+    parameters = model.parameters()
+    if trainable_only:
+        parameters = [parameter for parameter in parameters if not parameter.stop_gradient]
+    return int(sum(np.prod(parameter.shape) for parameter in parameters))

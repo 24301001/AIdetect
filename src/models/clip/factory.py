@@ -27,6 +27,9 @@ def build_experiment(config_path):
     if model.rine is not None:
         groups.append({"params": [p for p in model.rine.parameters() if not p.stop_gradient],
                        "learning_rate": config.get("head_lr", 1e-3)})
+    if not any(group["params"] for group in groups):
+        groups = [{"params": [p for p in model.parameters() if not p.stop_gradient],
+                   "learning_rate": config.get("head_lr", 1e-3)}]
     optimizer = paddle.optimizer.AdamW(learning_rate=1.0,
                     parameters=groups, weight_decay=config.get("weight_decay", 0.01))
     return model, optimizer, config
