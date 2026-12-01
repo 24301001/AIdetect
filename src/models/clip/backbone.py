@@ -91,15 +91,20 @@ class Adapter(nn.Layer):
 
 class TinyVisionBackbone(nn.Layer):
     """Injectable small backend for shape/gradient tests; never loads a real model."""
-    def __init__(self, input_dim: int = 12, width: int = 768, projection_dim: int = 512):
+    def __init__(self, input_dim: int = 12, width: int = 768, projection_dim: int = 512,
+                 adapter_layers: Optional[List[int]] = None, adapter_dim: int = 32):
         super().__init__()
         self.proj = nn.Linear(input_dim, projection_dim)
         self.width, self.projection_dim = width, projection_dim
+        self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(projection_dim, adapter_dim)
+                                      for i in (adapter_layers or [])})
 
     def forward(self, images, return_intermediate=False):
         b = images.shape[0]
         v = images.reshape([b, -1])
         v = F.pad(v, [0, max(0, 12-v.shape[1])])[:, :12]
         feat = self.proj(v)
+        for adapter in self.adapters.values():
+            feat = adapter(feat)
         layers = feat.mean(axis=-1, keepdim=True).tile([1, 12, self.width])
         return (feat, layers) if return_intermediate else feat

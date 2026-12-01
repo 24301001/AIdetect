@@ -43,6 +43,15 @@ def test_adapter_residual_and_gradient():
     assert adapter.down.weight.grad is not None
     assert adapter.up.weight.grad is not None
 
+def test_adapter_is_used_by_frozen_detector():
+    backbone=TinyVisionBackbone(adapter_layers=[0],adapter_dim=4)
+    model=CLIPDetector(backbone=backbone,train_mode='adapter')
+    logits=model(paddle.randn([2,3,2,2])); logits.sum().backward()
+    adapter=backbone.adapters['layer_0']
+    assert list(logits.shape)==[2,2]
+    assert all(p.stop_gradient for name,p in backbone.named_parameters() if 'adapters' not in name)
+    assert adapter.up.weight.grad is not None
+
 def test_rine_detector_shapes():
     model=CLIPDetector(backbone=TinyVisionBackbone(),feature_mode='rine')
     logits,features=model(paddle.randn([2,3,2,2]),return_features=True)
