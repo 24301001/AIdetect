@@ -31,4 +31,4 @@ python scripts/clip/extract_features.py --dataset-factory project.data:build_fea
 
 ## 验证边界
 
-本机当前缺少 Paddle 和 pytest，以上命令仅描述集成 API，尚未在运行时执行。导入模块不会创建模型、读取数据或触发训练。
+当前可用 Paddle 环境在导入阶段遇到 Windows NumPy DLL 初始化错误，因此扩展 Mock 测试和上述训练/缓存命令尚未完成运行时执行。导入模块不会创建模型、读取数据或触发训练；本实现未下载或安装依赖。

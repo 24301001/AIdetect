@@ -4,4 +4,4 @@
 
 冻结骨干使用 no_grad。部分微调开放最后两个 block。完整微调开放骨干。Adapter 路径允许 Adapter 参数训练并冻结其余骨干参数。SupervisedContrastiveLoss 屏蔽无效标签和自身项，对没有正样本的 anchor 不计入均值。
 
-代码尚未用真实 Paddle 运行。训练和数据加载没有在本阶段启动。
+真实 ViT-B/16 推理和训练尚未运行。扩展 Mock 测试在 Paddle 初始化阶段遇到 Windows NumPy DLL 错误，早期 5 项 Mock 测试通过；训练和数据加载没有在本阶段启动。代码仅使用现有环境，不执行依赖下载或安装。

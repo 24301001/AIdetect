@@ -51,9 +51,24 @@ class CLIPBackbone(nn.Layer):
             state = paddle.load(pretrained_path)
             if "state_dict" in state:
                 state = state["state_dict"]
-            missing, unexpected = self.set_state_dict(state, use_structured_name=True)
-            if missing or unexpected:
-                raise ValueError("Checkpoint mismatch. Missing={}, unexpected={}".format(missing, unexpected))
+            if "model" in state and isinstance(state["model"], dict):
+                state = state["model"]
+            expected = self.state_dict()
+            expected_keys, actual_keys = set(expected), set(state)
+            missing = sorted(expected_keys - actual_keys)
+            unexpected = sorted(actual_keys - expected_keys)
+            shape_mismatches = {
+                key: (list(state[key].shape), list(expected[key].shape))
+                for key in sorted(expected_keys & actual_keys)
+                if list(state[key].shape) != list(expected[key].shape)
+            }
+            if missing or unexpected or shape_mismatches:
+                raise ValueError(
+                    "Checkpoint mismatch. Missing={}, unexpected={}, shape_mismatches={}".format(
+                        missing, unexpected, shape_mismatches
+                    )
+                )
+            self.set_state_dict(state, use_structured_name=True)
         self.train() if trainable else self.eval()
         if not trainable:
             for p in self.parameters():
