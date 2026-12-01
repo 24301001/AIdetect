@@ -12,6 +12,12 @@ class CLIPDetector(nn.Layer):
                  feature_mode="projected", rine_dim=256, train_mode="frozen",
                  pretrained_path=None, adapter_layers=None, adapter_dim=64, layer=-1):
         super().__init__()
+        if train_mode not in ("frozen", "partial", "full", "adapter"):
+            raise ValueError("train_mode must be frozen, partial, full, or adapter")
+        if feature_mode not in ("projected", "cls", "mean", "rine"):
+            raise ValueError("feature_mode must be projected, cls, mean, or rine")
+        if feature_mode == "cls" and not -12 <= layer < 12:
+            raise ValueError("layer must be between -12 and 11")
         self.backbone = backbone if backbone is not None else CLIPBackbone(
             pretrained_path=pretrained_path,
             trainable=train_mode in ("partial", "full"),

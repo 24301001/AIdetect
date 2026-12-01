@@ -29,6 +29,12 @@ class CLIPBackbone(nn.Layer):
                  adapter_layers: Optional[List[int]] = None, adapter_dim: int = 64,
                  image_size: int = 224):
         super().__init__()
+        if image_size <= 0 or image_size % 16:
+            raise ValueError("image_size must be a positive multiple of patch size 16")
+        if adapter_dim <= 0:
+            raise ValueError("adapter_dim must be positive")
+        if any(layer < 0 or layer >= 12 for layer in (adapter_layers or [])):
+            raise ValueError("adapter_layers must contain indices from 0 through 11")
         self.conv1 = nn.Conv2D(3, 768, 16, stride=16, bias_attr=False)
         self.class_embedding = self.create_parameter([1, 1, 768])
         self.image_size = image_size
@@ -94,6 +100,8 @@ class TinyVisionBackbone(nn.Layer):
     def __init__(self, input_dim: int = 12, width: int = 768, projection_dim: int = 512,
                  adapter_layers: Optional[List[int]] = None, adapter_dim: int = 32):
         super().__init__()
+        if any(layer < 0 or layer >= 12 for layer in (adapter_layers or [])):
+            raise ValueError("adapter_layers must contain indices from 0 through 11")
         self.proj = nn.Linear(input_dim, projection_dim)
         self.width, self.projection_dim = width, projection_dim
         self.adapters = nn.LayerDict({"layer_{}".format(i): Adapter(projection_dim, adapter_dim)

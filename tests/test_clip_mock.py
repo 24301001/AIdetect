@@ -71,3 +71,9 @@ def test_yaml_factory(tmp_path):
     from src.models.clip.factory import build_experiment
     model,optimizer,_=build_experiment(str(config))
     assert model is not None and optimizer is not None
+
+def test_invalid_modes_and_adapter_layers_fail_fast():
+    with pytest.raises(ValueError,match='train_mode'):
+        CLIPDetector(backbone=TinyVisionBackbone(),train_mode='frozen_typo')
+    with pytest.raises(ValueError,match='adapter_layers'):
+        TinyVisionBackbone(adapter_layers=[12])
