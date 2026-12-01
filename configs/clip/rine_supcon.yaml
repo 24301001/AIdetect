@@ -6,3 +6,9 @@ loss: ce_supcon
 ce_weight: 1.0
 supcon_weight: 0.1
 temperature: 0.07
+backbone_lr: 0.00001
+head_lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+epochs: 20
+seed: 42

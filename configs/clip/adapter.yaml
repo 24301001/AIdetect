@@ -4,3 +4,9 @@ train_mode: adapter
 adapter_layers: [8, 9, 10, 11]
 adapter_dim: 64
 pretrained_path: null
+backbone_lr: 0.0001
+head_lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+epochs: 20
+seed: 42
