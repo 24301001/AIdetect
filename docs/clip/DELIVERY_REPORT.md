@@ -8,7 +8,7 @@
 
 ## 检查边界
 
-截至本报告更新，功能分支已推送到 GitHub。系统 Python 对 `src`、`scripts` 和 `tests` 执行 compileall 成功。PaddlePaddle 3.3.0 和 pytest 8.4.2 已安装于本机现有 Python 3.10 环境。设置进程级 USERPROFILE 到工作区后，Mock 测试 5 项全部通过。测试使用注入的小型 Paddle 骨干，不加载 CLIP 权重、不读取数据、不进行训练或推理实验。真实 ViT-B/16 checkpoint 兼容性仍待验证。
+截至本报告更新，功能分支已推送到 GitHub。系统 Python 对 `src`、`scripts` 和 `tests` 执行 compileall 成功。PaddlePaddle 3.3.0 与 pytest 已存在于本机 Python 环境。早期 5 项 Mock 测试曾通过。扩展至 10 项后，测试进程遇到 Windows NumPy DLL 初始化错误，尚未取得扩展测试结果。测试使用注入的小型 Paddle 骨干，不加载 CLIP 权重、不读取数据、不执行真实训练或验证。真实 ViT-B/16 checkpoint 兼容性仍待验证。
 
 ## 待团队完成
 

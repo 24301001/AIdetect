@@ -1,0 +1,6 @@
+paddlepaddle==3.3.0
+numpy
+Pillow
+PyYAML
+scikit-learn
+pytest
