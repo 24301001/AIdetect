@@ -101,5 +101,5 @@ class TinyVisionBackbone(nn.Layer):
         v = images.reshape([b, -1])
         v = F.pad(v, [0, max(0, 12-v.shape[1])])[:, :12]
         feat = self.proj(v)
-        layers = feat.mean(axis=-1, keepdim=True).tile([1, 12, self.width])
+        layers = feat.mean(axis=-1, keepdim=True).tile([b, 12, self.width])
         return (feat, layers) if return_intermediate else feat

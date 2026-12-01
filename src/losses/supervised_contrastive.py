@@ -10,7 +10,7 @@ class SupervisedContrastiveLoss(nn.Layer):
     def forward(self, features, labels):
         labels=labels.reshape([-1]); valid=labels >= 0
         x=F.normalize(features,axis=-1); logits=paddle.matmul(x,x,transpose_y=True)/self.temperature
-        n=features.shape[0]; eye=paddle.eye(n,dtype='bool'); pair=(labels[:,None] == labels[None,:]) & valid[:,None] & valid[None,:] & (~eye)
+        n=features.shape[0]; eye=paddle.eye(n,dtype='int32').astype('bool'); pair=(labels[:,None] == labels[None,:]) & valid[:,None] & valid[None,:] & (~eye)
         allowed=(~eye) & valid[None,:]
         neg_inf=paddle.full_like(logits, -1e9); logden=paddle.logsumexp(paddle.where(allowed,logits,neg_inf),axis=1,keepdim=True)
         logprob=logits-logden; count=pair.astype(features.dtype).sum(axis=1); anchor=valid & (count>0)
