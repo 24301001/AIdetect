@@ -2,7 +2,7 @@
 
 ## 构造统一检测器
 
-仓库目前没有数据集实现和统一 CLI，因此由集成代码构造模型与 DataLoader：
+仓库目前没有数据集实现。训练 CLI 通过用户提供的 Python 工厂函数接收 DataLoader：
 
 ```python
 import paddle
@@ -20,7 +20,14 @@ history = trainer.fit(train_loader, validation_fn=lambda: evaluate(model, val_lo
 
 ## 特征缓存
 
-由确定性验证/测试 DataLoader 和纯冻结骨干生成 features，再调用 `save_feature_cache(path, features, labels, generator_ids, sample_ids, metadata)`。metadata 必须包含 split、model_version 和 preprocess。训练期间的随机增强或可训练骨干不适用于固定缓存。
+在团队提供 `module:function` 数据集工厂后，可运行：
+
+```powershell
+python scripts/clip/train.py --config configs/clip/linear.yaml --dataset-factory project.data:build_loaders --output runs/clip-c1
+python scripts/clip/extract_features.py --dataset-factory project.data:build_feature_loader --split train --output features/train.npz
+```
+
+训练工厂接收解析后的配置，返回 `(train_loader, validation_loader)`。缓存工厂接收命令参数，返回 `(frozen_model, loader, metadata)`。metadata 包含 `model_version` 与 `preprocess`。缓存命令拒绝任何含可训练参数的骨干。
 
 ## 验证边界
 

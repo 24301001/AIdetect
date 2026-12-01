@@ -10,7 +10,12 @@ class Trainer:
     def train_epoch(self, loader):
         self.model.train(); total=0.0; n=0
         for batch in loader:
-            images,labels=batch['image'],batch['label']; logits,features=self.model(images,return_features=True)
+            images,labels=batch['image'],batch['label']
+            valid = labels >= 0
+            if not bool(valid.astype('int32').sum()):
+                continue
+            images, labels = images[valid], labels[valid]
+            logits,features=self.model(images,return_features=True)
             ce=nn.functional.cross_entropy(logits,labels); loss=self.ce_weight*ce
             if self.supcon is not None and self.supcon_weight: loss=loss+self.supcon_weight*self.supcon(features,labels)
             loss.backward(); self.optimizer.step(); self.optimizer.clear_grad(); total+=float(loss); n+=1
