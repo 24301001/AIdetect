@@ -1,0 +1,18 @@
+run_id: F03
+model: mobilenet_v3_small
+pretrained: true
+epochs: 4
+train_per_class: 3000
+val_per_class: 800
+input_size: 160
+cache_size: 176
+batch_size: 16
+eval_batch_size: 128
+optimizer: AdamW
+lr: 0.0003
+weight_decay: 0.0001
+label_smoothing: 0.0
+scheduler: constant
+augmentation: basic
+seed: 42
+note: final lightweight model using M07 recipe; CPU reduced-budget

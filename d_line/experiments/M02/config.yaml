@@ -1,0 +1,18 @@
+run_id: M02
+model: mobilenet_v3_small
+pretrained: true
+epochs: 2
+train_per_class: 1000
+val_per_class: 400
+input_size: 160
+cache_size: 176
+batch_size: 32
+eval_batch_size: 128
+optimizer: AdamW
+lr: 0.001
+weight_decay: 0.0001
+label_smoothing: 0.0
+scheduler: constant
+augmentation: basic
+seed: 42
+note: higher learning rate

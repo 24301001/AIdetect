@@ -1,0 +1,21 @@
+TinyJudge F03 - MobileNetV3-Small (PaddlePaddle)
+====================================================
+framework      : PaddlePaddle 3.3.1
+device         : cpu
+input size     : 160x160 (CPU reduced-budget run; official config is 224)
+parameters     : 1,532,018
+fp32 size      : 5.844 MB
+num classes    : 2 (0=REAL, 1=FAKE)
+best epoch     : 3
+val accuracy   : 0.947500
+val F1         : 0.946633
+val AUC        : 0.985531
+checkpoint     : D:\人工智能\tinyjudge_d\experiments\F03\best.pdparams
+
+Architecture highlights:
+- stem 3x3 conv + hard-swish
+- inverted residual blocks with depthwise separable conv
+- squeeze-and-excitation blocks in selected stages
+- 576-channel 1x1 head, global average pool, 1024-d projection, 2-class classifier
+
+Note: this file is generated from the actual Paddle model, not copied from a paper.

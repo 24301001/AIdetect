@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "input_size": 160,
+  "latency_ms_p50": 9.373400040203705,
+  "latency_ms_mean": 11.182550003286451,
+  "latency_ms_p95": 19.620079974993132,
+  "batch_size": 1,
+  "runs": 30
+}
