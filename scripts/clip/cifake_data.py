@@ -1,5 +1,6 @@
 """Deterministic CIFAKE subset loader for TinyJudge CLIP experiments."""
 from pathlib import Path
+import json
 import zipfile
 
 import numpy as np
@@ -63,6 +64,16 @@ def build_loaders(config):
         val_samples.extend((test_items[i][0], label, test_items[i][1]) for i in val_indices)
     rng.shuffle(train_samples)
     rng.shuffle(val_samples)
+    manifest_path = config.get("sample_manifest")
+    if manifest_path:
+        manifest = Path(manifest_path)
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({
+            "dataset": "CIFAKE",
+            "seed": seed,
+            "train": train_samples,
+            "validation": val_samples,
+        }, indent=2), encoding="utf-8")
     image_size = int(config.get("input_size", 224))
     train = CIFAKESubset(archive, "train", train_samples, image_size)
     validation = CIFAKESubset(archive, "validation", val_samples, image_size)
