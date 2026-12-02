@@ -1,9 +1,14 @@
 id: C1
+device: gpu:0
 model: linear
 backbone: clip_vit_b16
 pretrained_path: null
 train_mode: frozen
 input_size: 224
+dataset_path: /home/czc/tinyjudge-clip/assets/data/cifake.zip
+sample_manifest: /home/czc/tinyjudge-clip/runs/cifake-sample-manifest.json
+train_samples_per_class: 1024
+validation_samples_per_class: 256
 batch_size: 32
 epochs: 20
 backbone_lr: 0.00001
