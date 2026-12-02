@@ -46,6 +46,7 @@ def main():
                    "--device", args.device]
         started = datetime.now(timezone.utc).isoformat()
         result = subprocess.run(command, cwd=ROOT, check=False)
+        statuses = [row for row in statuses if row.get("config") != name]
         statuses.append({"experiment": config.get("id", name), "config": name,
                          "started": started, "returncode": result.returncode,
                          "status": "complete" if result.returncode == 0 else "failed"})
