@@ -19,13 +19,18 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--device", default="gpu:0")
     parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--start-at", choices=CONFIGS, default=CONFIGS[0],
+                        help="resume at a config name without rerunning earlier experiments")
     args = parser.parse_args()
 
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     status_path = output / "queue-status.yaml"
-    statuses = []
-    for name in CONFIGS:
+    if args.start_at != CONFIGS[0] and status_path.exists():
+        statuses = yaml.safe_load(status_path.read_text(encoding="utf-8")) or []
+    else:
+        statuses = []
+    for name in CONFIGS[CONFIGS.index(args.start_at):]:
         run_dir = output / name
         run_dir.mkdir(parents=True, exist_ok=True)
         config = yaml.safe_load((ROOT / "configs" / "clip" / (name + ".yaml")).read_text(encoding="utf-8"))

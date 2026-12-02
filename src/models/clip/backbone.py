@@ -62,18 +62,24 @@ class CLIPBackbone(nn.Layer):
             expected = self.state_dict()
             expected_keys, actual_keys = set(expected), set(state)
             missing = sorted(expected_keys - actual_keys)
+            adapter_missing = [key for key in missing if key.startswith("adapters.")]
+            required_missing = [key for key in missing if not key.startswith("adapters.")]
             unexpected = sorted(actual_keys - expected_keys)
             shape_mismatches = {
                 key: (list(state[key].shape), list(expected[key].shape))
                 for key in sorted(expected_keys & actual_keys)
                 if list(state[key].shape) != list(expected[key].shape)
             }
-            if missing or unexpected or shape_mismatches:
+            if required_missing or unexpected or shape_mismatches:
                 raise ValueError(
                     "Checkpoint mismatch. Missing={}, unexpected={}, shape_mismatches={}".format(
-                        missing, unexpected, shape_mismatches
+                        required_missing, unexpected, shape_mismatches
                     )
                 )
+            if adapter_missing:
+                state = dict(state)
+                for key in adapter_missing:
+                    state[key] = expected[key]
             self.set_state_dict(state, use_structured_name=True)
         self.train() if trainable else self.eval()
         if not trainable:
