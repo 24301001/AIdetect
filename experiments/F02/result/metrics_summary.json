@@ -1,0 +1,53 @@
+{
+  "threshold": 0.5,
+  "n": 1600,
+  "accuracy": 0.864375,
+  "error_rate": 0.135625,
+  "precision": 0.9464012251148545,
+  "recall": 0.7725,
+  "specificity": 0.95625,
+  "f1": 0.8506538196834136,
+  "macro_f1": 0.8632204416104533,
+  "balanced_accuracy": 0.864375,
+  "gmeans": 0.8594784028700198,
+  "mcc": 0.7413733570721796,
+  "auc": 0.9575640625,
+  "youden_j": 0.72875,
+  "per_class": {
+    "FAKE": {
+      "precision": 0.9464012251148545,
+      "recall": 0.7725,
+      "f1": 0.8506538196834136,
+      "support": 800
+    },
+    "REAL": {
+      "precision": 0.8078141499472017,
+      "recall": 0.95625,
+      "f1": 0.875787063537493,
+      "support": 800
+    }
+  },
+  "confusion_matrix": {
+    "tn": 765,
+    "fp": 35,
+    "fn": 182,
+    "tp": 618
+  },
+  "model_id": "F02",
+  "params": 11187138,
+  "epochs": 4,
+  "train_per_class": 3000,
+  "val_per_class": 800,
+  "use_aug": true,
+  "input_size": 224,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "optimizer": "adamw",
+  "seed": 42,
+  "val_split": "val_select",
+  "val_loss": 0.31371191509068014,
+  "best_epoch": 4,
+  "train_seconds": 7831.1,
+  "device": "cpu",
+  "paddle_version": "3.3.1"
+}

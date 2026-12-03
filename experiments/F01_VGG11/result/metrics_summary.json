@@ -1,0 +1,53 @@
+{
+  "threshold": 0.5,
+  "n": 1600,
+  "accuracy": 0.819375,
+  "error_rate": 0.18062500000000004,
+  "precision": 0.8263090676883781,
+  "recall": 0.80875,
+  "specificity": 0.83,
+  "f1": 0.817435249526216,
+  "macro_f1": 0.8193546068286616,
+  "balanced_accuracy": 0.819375,
+  "gmeans": 0.8193061088506541,
+  "mcc": 0.638894266634328,
+  "auc": 0.892528125,
+  "youden_j": 0.6387499999999999,
+  "per_class": {
+    "FAKE": {
+      "precision": 0.8263090676883781,
+      "recall": 0.80875,
+      "f1": 0.817435249526216,
+      "support": 800
+    },
+    "REAL": {
+      "precision": 0.8127294981640147,
+      "recall": 0.83,
+      "f1": 0.8212739641311071,
+      "support": 800
+    }
+  },
+  "confusion_matrix": {
+    "tn": 664,
+    "fp": 136,
+    "fn": 153,
+    "tp": 647
+  },
+  "model_id": "F01_VGG11",
+  "params": 128774530,
+  "epochs": 3,
+  "train_per_class": 3000,
+  "val_per_class": 800,
+  "use_aug": true,
+  "input_size": 224,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "optimizer": "adamw",
+  "seed": 42,
+  "val_split": "val_select",
+  "val_loss": 0.41222387194633486,
+  "best_epoch": 2,
+  "train_seconds": 11759.5,
+  "device": "cpu",
+  "paddle_version": "3.3.1"
+}

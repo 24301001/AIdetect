@@ -1,0 +1,30 @@
+# ===== 数据集（本地保留，不提交）=====
+data/
+cifake_224/
+
+# 数据集压缩包与分卷（文件过大，已有 SHA256SUMS 校验记录）
+dist/*.zip
+dist/*.zip.part*
+
+# YOLO 实验产物（图片/权重过大，非本项目代码）
+my_accident_yolov5s_v22/
+
+# 实验产物中的大文件（日志/指标/图表保留，权重与原始预测不提交）
+experiments/**/*.pdparams
+experiments/**/*.npz
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+
+# ===== IDE / 工具 =====
+.idea/
+.codebuddy/
+
+# ===== 文档与临时调试文件 =====
+*.docx
+~$*
+_*.txt
+_*.py
+_*.ps1

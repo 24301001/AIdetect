@@ -1,0 +1,2 @@
+threshold,n,accuracy,error_rate,precision,recall,specificity,f1,macro_f1,balanced_accuracy,gmeans,mcc,auc,youden_j,tp,fp,tn,fn,model_id,params,epochs,train_per_class,val_per_class,use_aug,input_size,batch_size,lr,optimizer,seed,val_split,val_loss,best_epoch,train_seconds,device,paddle_version
+0.500000,1600,0.864375,0.135625,0.946401,0.772500,0.956250,0.850654,0.863220,0.864375,0.859478,0.741373,0.957564,0.728750,618,35,765,182,F02,11187138,4,3000,800,True,224,32,0.000300,adamw,42,val_select,0.313712,4,7831.100000,cpu,3.3.1

@@ -1,0 +1,61 @@
+[run] config saved to experiments\F02\config.json
+CIFakeDataset[train]: 6000 samples (REAL=3000, FAKE=3000)
+CIFakeDataset[val_select]: 1600 samples (REAL=800, FAKE=800)
+[run] F02: 11,187,138 parameters
+[F02] [epoch 1/4]  batch 20/187: loss=0.9019 run_acc=0.6891
+[F02] [epoch 1/4]  batch 40/187: loss=0.4982 run_acc=0.7141
+[F02] [epoch 1/4]  batch 60/187: loss=0.2268 run_acc=0.7464
+[F02] [epoch 1/4]  batch 80/187: loss=0.4257 run_acc=0.7570
+[F02] [epoch 1/4]  batch 100/187: loss=0.5549 run_acc=0.7656
+[F02] [epoch 1/4]  batch 120/187: loss=0.4494 run_acc=0.7719
+[F02] [epoch 1/4]  batch 140/187: loss=0.3084 run_acc=0.7812
+[F02] [epoch 1/4]  batch 160/187: loss=0.3594 run_acc=0.7830
+[F02] [epoch 1/4]  batch 180/187: loss=0.2879 run_acc=0.7901
+[F02] epoch 1/4: train_loss=0.4770 train_acc=0.7909 val_loss=0.487206 val_acc=0.753125 (1931.1s)
+[train] curves saved to experiments\F02\results.png
+[F02] [epoch 2/4]  batch 20/187: loss=0.3010 run_acc=0.8406
+[F02] [epoch 2/4]  batch 40/187: loss=0.3124 run_acc=0.8438
+[F02] [epoch 2/4]  batch 60/187: loss=0.2321 run_acc=0.8474
+[F02] [epoch 2/4]  batch 80/187: loss=0.3864 run_acc=0.8441
+[F02] [epoch 2/4]  batch 100/187: loss=0.7593 run_acc=0.8494
+[F02] [epoch 2/4]  batch 120/187: loss=0.3662 run_acc=0.8497
+[F02] [epoch 2/4]  batch 140/187: loss=0.4009 run_acc=0.8547
+[F02] [epoch 2/4]  batch 160/187: loss=0.1535 run_acc=0.8572
+[F02] [epoch 2/4]  batch 180/187: loss=0.4663 run_acc=0.8595
+[F02] epoch 2/4: train_loss=0.3236 train_acc=0.8611 val_loss=0.3342 val_acc=0.85 (1946.4s)
+[train] curves saved to experiments\F02\results.png
+[F02] [epoch 3/4]  batch 20/187: loss=0.3233 run_acc=0.8656
+[F02] [epoch 3/4]  batch 40/187: loss=0.2447 run_acc=0.8688
+[F02] [epoch 3/4]  batch 60/187: loss=0.1610 run_acc=0.8812
+[F02] [epoch 3/4]  batch 80/187: loss=0.2853 run_acc=0.8809
+[F02] [epoch 3/4]  batch 100/187: loss=0.2487 run_acc=0.8803
+[F02] [epoch 3/4]  batch 120/187: loss=0.3076 run_acc=0.8815
+[F02] [epoch 3/4]  batch 140/187: loss=0.3600 run_acc=0.8781
+[F02] [epoch 3/4]  batch 160/187: loss=0.5256 run_acc=0.8803
+[F02] [epoch 3/4]  batch 180/187: loss=0.4339 run_acc=0.8814
+[F02] epoch 3/4: train_loss=0.2851 train_acc=0.8810 val_loss=0.445608 val_acc=0.790625 (1899.9s)
+[train] curves saved to experiments\F02\results.png
+[F02] [epoch 4/4]  batch 20/187: loss=0.3705 run_acc=0.8938
+[F02] [epoch 4/4]  batch 40/187: loss=0.1508 run_acc=0.8953
+[F02] [epoch 4/4]  batch 60/187: loss=0.1977 run_acc=0.8984
+[F02] [epoch 4/4]  batch 80/187: loss=0.1903 run_acc=0.8941
+[F02] [epoch 4/4]  batch 100/187: loss=0.3077 run_acc=0.8984
+[F02] [epoch 4/4]  batch 120/187: loss=0.1776 run_acc=0.8984
+[F02] [epoch 4/4]  batch 140/187: loss=0.1724 run_acc=0.8967
+[F02] [epoch 4/4]  batch 160/187: loss=0.2406 run_acc=0.8947
+[F02] [epoch 4/4]  batch 180/187: loss=0.3763 run_acc=0.8939
+[F02] epoch 4/4: train_loss=0.2553 train_acc=0.8941 val_loss=0.313712 val_acc=0.864375 (1912.0s)
+[train] curves saved to experiments\F02\results.png
+[F02] best: epoch=4 val_acc=0.8644
+[run] loaded best checkpoint (epoch=4)
+
+[eval on val_select]
+n=1600  threshold=0.500
+Accuracy=0.8644  ErrorRate=0.1356  MacroF1=0.8632  AUC=0.9576
+G-means=0.8595  MCC=0.7414  BalancedAcc=0.8644  YoudenJ=0.7288
+FAKE: P=0.9464 R=0.7725 F1=0.8507
+REAL: P=0.8078 R=0.9563 F1=0.8758
+Confusion (rows=true, cols=pred) [REAL, FAKE]: TN=765 FP=35 FN=182 TP=618
+[eval] report saved to experiments\F02 (json+csv, 4 curve plots)
+
+[run] ALL DELIVERABLES IN D:\py_projects\AIdetect\experiments\F02

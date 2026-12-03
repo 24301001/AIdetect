@@ -1,0 +1,21 @@
+{
+  "model_id": "F02",
+  "input_size": 224,
+  "cache_size": null,
+  "train_per_class": 3000,
+  "val_per_class": 800,
+  "use_aug": true,
+  "strict_count": false,
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "optimizer": "adamw",
+  "seed": 42,
+  "threshold": 0.5,
+  "num_workers": 0,
+  "threads": 16,
+  "device": "cpu",
+  "val_split": "val_select",
+  "data_root": "data\\cifake_224"
+}
