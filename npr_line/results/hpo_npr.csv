@@ -1,0 +1,14 @@
+run_id,variable,arch,npr_mode,optimizer,lr,batch_size,weight_decay,label_smoothing,scheduler,augmentation,val_acc,val_precision,val_recall,val_f1,val_macro_f1,val_auc,val_ece,best_epoch,train_seconds,parameters,model_size_mb
+N00,"baseline: canonical NPR-ResNet50 (AdamW, lr=2e-4, BS=64)",npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.934752,0.926524,0.942505,0.934446,0.93475,0.982987,0.011375,5,400.23,1456066,5.5545
+N01,lower learning rate (lr=1e-4),npr_resnet50,nearest,AdamW,0.0001,64,0.0001,0.0,cosine,basic,0.93232,0.929126,0.934086,0.931599,0.932313,0.980958,0.018972,5,361.15,1456066,5.5545
+N02,higher learning rate (lr=5e-4),npr_resnet50,nearest,AdamW,0.0005,64,0.0001,0.0,cosine,basic,0.936677,0.932898,0.93922,0.936048,0.936671,0.983898,0.00608,6,438.95,1456066,5.5545
+N03,Adam optimizer (replacing AdamW),npr_resnet50,nearest,Adam,0.0002,64,0.0001,0.0,cosine,basic,0.936373,0.933034,0.938398,0.935708,0.936366,0.983332,0.008969,6,482.77,1456066,5.5545
+N04,SGD + momentum=0.9 (lr=1e-2),npr_resnet50,nearest,SGD,0.01,64,0.0001,0.0,cosine,basic,0.930699,0.925407,0.934908,0.930133,0.930695,0.980689,0.012163,6,862.53,1456066,5.5545
+N05,smaller batch size (BS=32),npr_resnet50,nearest,AdamW,0.0002,32,0.0001,0.0,cosine,basic,0.939007,0.936758,0.939836,0.938294,0.938999,0.984191,0.008877,6,427.22,1456066,5.5545
+N06,larger batch size (BS=128),npr_resnet50,nearest,AdamW,0.0002,128,0.0001,0.0,cosine,basic,0.933637,0.93019,0.935729,0.932951,0.93363,0.982115,0.01355,6,378.4,1456066,5.5545
+N07,"regularization (label_smoothing=0.05, wd=1e-3)",npr_resnet50,nearest,AdamW,0.0002,64,0.001,0.05,cosine,basic,0.936778,0.934151,0.937988,0.936066,0.93677,0.983816,0.038954,6,369.8,1456066,5.5545
+N08,NPR interpolation operator ablation (bilinear),npr_resnet50,bilinear,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.932219,0.929287,0.933676,0.931476,0.932211,0.981163,0.007782,6,422.26,1456066,5.5545
+N09,online JPEG+Blur degradation augmentation (p=0.3),npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,jpeg_blur,0.93465,0.933867,0.933676,0.933771,0.934639,0.982761,0.01123,6,451.05,1456066,5.5545
+N10,architecture ablation 0: No-NPR RGB TruncResNet50,trunc_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.957649,0.952623,0.962012,0.957295,0.957647,0.992225,0.007084,6,456.04,1456066,5.5545
+N11,architecture improvement 1: MS-NPR (multi-scale residual),ms_npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.931814,0.927306,0.935113,0.931193,0.931808,0.981111,0.007129,6,521.25,1456603,5.5565
+N12,architecture improvement 2: MS-NPR + HighFreqGate + ECA,ms_npr_eca_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.946707,0.943084,0.949281,0.946173,0.946702,0.988546,0.006122,6,902.55,1456655,5.5567

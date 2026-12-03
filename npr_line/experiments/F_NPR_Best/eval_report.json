@@ -1,0 +1,577 @@
+{
+  "run_id": "F_NPR_Best",
+  "config": {
+    "dataset": "cifake_224",
+    "input_size": 224,
+    "stem_mode": "standard",
+    "pretrained": true,
+    "train_per_class": null,
+    "val_per_class": null,
+    "epochs": 8,
+    "patience": 3,
+    "batch_size": 64,
+    "eval_batch_size": 128,
+    "optimizer": "AdamW",
+    "lr": 0.0004,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "scheduler": "cosine",
+    "momentum": 0.9,
+    "class_weight": true,
+    "use_amp": true,
+    "num_workers": 4,
+    "seed": 42,
+    "run_id": "F_NPR_Best",
+    "variable": "Full CIFAKE-224 improved ms_npr_eca_resnet50 (recipe from N05)",
+    "arch": "ms_npr_eca_resnet50",
+    "npr_mode": "nearest",
+    "augmentation": "basic"
+  },
+  "architecture": {
+    "arch": "ms_npr_eca_resnet50",
+    "npr_mode": "nearest",
+    "stem_mode": "standard",
+    "total_params": 1456655,
+    "frontend_extra_params": 579,
+    "eca_extra_params": 10,
+    "fp32_size_mb": 5.5567
+  },
+  "parameters": 1456655,
+  "model_size_mb_fp32": 5.5567,
+  "calibration_val_calib": {
+    "temperature": 1.031216383990255,
+    "calib_before": {
+      "ece": 0.005807271075856849,
+      "nll": 0.08483279829278959,
+      "brier": 0.023714466256427154,
+      "accuracy": 0.969402228976697
+    },
+    "calib_after": {
+      "ece": 0.006402662128648126,
+      "nll": 0.08477875297390708,
+      "brier": 0.02373344188666147,
+      "accuracy": 0.969402228976697
+    }
+  },
+  "policy_val_policy": {
+    "tau": 0.81,
+    "target_accepted_acc": 0.985,
+    "selected_policy_point": {
+      "tau": 0.81,
+      "coverage": 0.938614262560778,
+      "review_rate": 0.06138573743922204,
+      "accepted_accuracy": 0.9851068422188647,
+      "selective_risk": 0.014893157781135313
+    },
+    "risk_coverage_curve": [
+      {
+        "tau": 0.5,
+        "coverage": 1.0,
+        "review_rate": 0.0,
+        "accepted_accuracy": 0.9647487844408428,
+        "selective_risk": 0.03525121555915722
+      },
+      {
+        "tau": 0.51,
+        "coverage": 0.998581847649919,
+        "review_rate": 0.0014181523500810256,
+        "accepted_accuracy": 0.9651044836680869,
+        "selective_risk": 0.03489551633191312
+      },
+      {
+        "tau": 0.52,
+        "coverage": 0.9965559157212318,
+        "review_rate": 0.003444084278768189,
+        "accepted_accuracy": 0.9664565968692824,
+        "selective_risk": 0.033543403130717575
+      },
+      {
+        "tau": 0.53,
+        "coverage": 0.994935170178282,
+        "review_rate": 0.005064829821717964,
+        "accepted_accuracy": 0.9672164528609245,
+        "selective_risk": 0.0327835471390755
+      },
+      {
+        "tau": 0.54,
+        "coverage": 0.9933144246353323,
+        "review_rate": 0.00668557536466774,
+        "accepted_accuracy": 0.9685906587803386,
+        "selective_risk": 0.031409341219661435
+      },
+      {
+        "tau": 0.55,
+        "coverage": 0.99209886547812,
+        "review_rate": 0.007901134521880016,
+        "accepted_accuracy": 0.9689605881151726,
+        "selective_risk": 0.031039411884827395
+      },
+      {
+        "tau": 0.56,
+        "coverage": 0.9892625607779578,
+        "review_rate": 0.010737439222042178,
+        "accepted_accuracy": 0.9703051402826132,
+        "selective_risk": 0.029694859717386834
+      },
+      {
+        "tau": 0.57,
+        "coverage": 0.9870340356564019,
+        "review_rate": 0.012965964343598091,
+        "accepted_accuracy": 0.9712643678160919,
+        "selective_risk": 0.028735632183908066
+      },
+      {
+        "tau": 0.58,
+        "coverage": 0.9856158833063209,
+        "review_rate": 0.014384116693679116,
+        "accepted_accuracy": 0.9716341212744091,
+        "selective_risk": 0.02836587872559093
+      },
+      {
+        "tau": 0.59,
+        "coverage": 0.9837925445705025,
+        "review_rate": 0.01620745542949753,
+        "accepted_accuracy": 0.9721993410214168,
+        "selective_risk": 0.027800658978583193
+      },
+      {
+        "tau": 0.6,
+        "coverage": 0.9815640194489466,
+        "review_rate": 0.018435980551053444,
+        "accepted_accuracy": 0.9727554179566563,
+        "selective_risk": 0.02724458204334368
+      },
+      {
+        "tau": 0.61,
+        "coverage": 0.9795380875202593,
+        "review_rate": 0.020461912479740718,
+        "accepted_accuracy": 0.9745604963805584,
+        "selective_risk": 0.025439503619441584
+      },
+      {
+        "tau": 0.62,
+        "coverage": 0.9779173419773096,
+        "review_rate": 0.022082658022690382,
+        "accepted_accuracy": 0.9753470064222084,
+        "selective_risk": 0.024652993577791604
+      },
+      {
+        "tau": 0.63,
+        "coverage": 0.9767017828200972,
+        "review_rate": 0.02329821717990277,
+        "accepted_accuracy": 0.975938601949803,
+        "selective_risk": 0.024061398050197025
+      },
+      {
+        "tau": 0.64,
+        "coverage": 0.9756888168557536,
+        "review_rate": 0.024311183144246407,
+        "accepted_accuracy": 0.9763289036544851,
+        "selective_risk": 0.023671096345514897
+      },
+      {
+        "tau": 0.65,
+        "coverage": 0.9740680713128039,
+        "review_rate": 0.02593192868719607,
+        "accepted_accuracy": 0.9769134775374376,
+        "selective_risk": 0.023086522462562376
+      },
+      {
+        "tau": 0.66,
+        "coverage": 0.9720421393841167,
+        "review_rate": 0.027957860615883345,
+        "accepted_accuracy": 0.9779074614422676,
+        "selective_risk": 0.02209253855773241
+      },
+      {
+        "tau": 0.67,
+        "coverage": 0.9702188006482982,
+        "review_rate": 0.02978119935170176,
+        "accepted_accuracy": 0.9780747546460639,
+        "selective_risk": 0.02192524535393614
+      },
+      {
+        "tau": 0.68,
+        "coverage": 0.9679902755267423,
+        "review_rate": 0.03200972447325767,
+        "accepted_accuracy": 0.9784428631226455,
+        "selective_risk": 0.0215571368773545
+      },
+      {
+        "tau": 0.69,
+        "coverage": 0.9655591572123177,
+        "review_rate": 0.034440842787682335,
+        "accepted_accuracy": 0.9792278640369283,
+        "selective_risk": 0.020772135963071703
+      },
+      {
+        "tau": 0.7,
+        "coverage": 0.9639384116693679,
+        "review_rate": 0.03606158833063211,
+        "accepted_accuracy": 0.9796132828919715,
+        "selective_risk": 0.02038671710802853
+      },
+      {
+        "tau": 0.71,
+        "coverage": 0.9619124797406807,
+        "review_rate": 0.038087520259319274,
+        "accepted_accuracy": 0.9806234203875316,
+        "selective_risk": 0.019376579612468414
+      },
+      {
+        "tau": 0.72,
+        "coverage": 0.9598865478119936,
+        "review_rate": 0.04011345218800644,
+        "accepted_accuracy": 0.9810046433094133,
+        "selective_risk": 0.018995356690586718
+      },
+      {
+        "tau": 0.73,
+        "coverage": 0.9578606158833063,
+        "review_rate": 0.04213938411669371,
+        "accepted_accuracy": 0.981175972927242,
+        "selective_risk": 0.018824027072757987
+      },
+      {
+        "tau": 0.74,
+        "coverage": 0.9554294975688817,
+        "review_rate": 0.044570502431118264,
+        "accepted_accuracy": 0.9815521628498728,
+        "selective_risk": 0.01844783715012721
+      },
+      {
+        "tau": 0.75,
+        "coverage": 0.9534035656401945,
+        "review_rate": 0.04659643435980554,
+        "accepted_accuracy": 0.9817254568635784,
+        "selective_risk": 0.018274543136421628
+      },
+      {
+        "tau": 0.76,
+        "coverage": 0.9517828200972447,
+        "review_rate": 0.048217179902755314,
+        "accepted_accuracy": 0.9823329076202639,
+        "selective_risk": 0.01766709237973607
+      },
+      {
+        "tau": 0.77,
+        "coverage": 0.9493517017828201,
+        "review_rate": 0.050648298217179866,
+        "accepted_accuracy": 0.9829278702518139,
+        "selective_risk": 0.01707212974818606
+      },
+      {
+        "tau": 0.78,
+        "coverage": 0.9471231766612642,
+        "review_rate": 0.05287682333873578,
+        "accepted_accuracy": 0.9831016042780749,
+        "selective_risk": 0.016898395721925086
+      },
+      {
+        "tau": 0.79,
+        "coverage": 0.9436790923824959,
+        "review_rate": 0.05632090761750408,
+        "accepted_accuracy": 0.9836839845427222,
+        "selective_risk": 0.016316015457277788
+      },
+      {
+        "tau": 0.8,
+        "coverage": 0.9412479740680713,
+        "review_rate": 0.05875202593192874,
+        "accepted_accuracy": 0.9842875591907017,
+        "selective_risk": 0.015712440809298345
+      },
+      {
+        "tau": 0.81,
+        "coverage": 0.938614262560778,
+        "review_rate": 0.06138573743922204,
+        "accepted_accuracy": 0.9851068422188647,
+        "selective_risk": 0.014893157781135313
+      },
+      {
+        "tau": 0.82,
+        "coverage": 0.9337520259319287,
+        "review_rate": 0.06624797406807126,
+        "accepted_accuracy": 0.9858971577348665,
+        "selective_risk": 0.014102842265133475
+      },
+      {
+        "tau": 0.83,
+        "coverage": 0.9305105348460292,
+        "review_rate": 0.06948946515397081,
+        "accepted_accuracy": 0.9871543653385587,
+        "selective_risk": 0.012845634661441285
+      },
+      {
+        "tau": 0.84,
+        "coverage": 0.9280794165316045,
+        "review_rate": 0.07192058346839547,
+        "accepted_accuracy": 0.9873390089500109,
+        "selective_risk": 0.012660991049989079
+      },
+      {
+        "tau": 0.85,
+        "coverage": 0.9254457050243112,
+        "review_rate": 0.07455429497568877,
+        "accepted_accuracy": 0.9877408056042032,
+        "selective_risk": 0.012259194395796813
+      },
+      {
+        "tau": 0.86,
+        "coverage": 0.9207860615883307,
+        "review_rate": 0.07921393841166935,
+        "accepted_accuracy": 0.9883388338833884,
+        "selective_risk": 0.01166116611661161
+      },
+      {
+        "tau": 0.87,
+        "coverage": 0.918354943273906,
+        "review_rate": 0.08164505672609401,
+        "accepted_accuracy": 0.9889697771894992,
+        "selective_risk": 0.011030222810500812
+      },
+      {
+        "tau": 0.88,
+        "coverage": 0.9116693679092382,
+        "review_rate": 0.08833063209076175,
+        "accepted_accuracy": 0.99,
+        "selective_risk": 0.010000000000000009
+      },
+      {
+        "tau": 0.89,
+        "coverage": 0.9066045380875203,
+        "review_rate": 0.09339546191247972,
+        "accepted_accuracy": 0.9910614525139665,
+        "selective_risk": 0.00893854748603351
+      },
+      {
+        "tau": 0.9,
+        "coverage": 0.9019448946515397,
+        "review_rate": 0.09805510534846029,
+        "accepted_accuracy": 0.9916891284815813,
+        "selective_risk": 0.008310871518418694
+      },
+      {
+        "tau": 0.91,
+        "coverage": 0.8946515397082658,
+        "review_rate": 0.10534846029173417,
+        "accepted_accuracy": 0.9923007246376812,
+        "selective_risk": 0.007699275362318847
+      },
+      {
+        "tau": 0.92,
+        "coverage": 0.8873581847649918,
+        "review_rate": 0.11264181523500816,
+        "accepted_accuracy": 0.9926940639269406,
+        "selective_risk": 0.007305936073059405
+      },
+      {
+        "tau": 0.93,
+        "coverage": 0.8804700162074555,
+        "review_rate": 0.11952998379254454,
+        "accepted_accuracy": 0.9937873907040957,
+        "selective_risk": 0.006212609295904281
+      },
+      {
+        "tau": 0.94,
+        "coverage": 0.8705429497568882,
+        "review_rate": 0.12945705024311183,
+        "accepted_accuracy": 0.995112869443798,
+        "selective_risk": 0.004887130556202046
+      },
+      {
+        "tau": 0.95,
+        "coverage": 0.8600081037277147,
+        "review_rate": 0.13999189627228525,
+        "accepted_accuracy": 0.9959952885747939,
+        "selective_risk": 0.004004711425206087
+      },
+      {
+        "tau": 0.96,
+        "coverage": 0.8444084278768234,
+        "review_rate": 0.15559157212317665,
+        "accepted_accuracy": 0.9964011516314779,
+        "selective_risk": 0.0035988483685220896
+      },
+      {
+        "tau": 0.97,
+        "coverage": 0.8245542949756888,
+        "review_rate": 0.17544570502431123,
+        "accepted_accuracy": 0.9972972972972973,
+        "selective_risk": 0.002702702702702675
+      },
+      {
+        "tau": 0.98,
+        "coverage": 0.7953808752025932,
+        "review_rate": 0.20461912479740685,
+        "accepted_accuracy": 0.9977075904228222,
+        "selective_risk": 0.002292409577177801
+      },
+      {
+        "tau": 0.99,
+        "coverage": 0.7344003241491086,
+        "review_rate": 0.2655996758508914,
+        "accepted_accuracy": 0.9988965517241379,
+        "selective_risk": 0.0011034482758620623
+      }
+    ]
+  },
+  "official_test_raw": {
+    "n": 20000,
+    "accuracy": 0.9666,
+    "precision": 0.9696054750402576,
+    "recall": 0.9634,
+    "f1": 0.9664927768860353,
+    "macro_f1": 0.9665996579804977,
+    "auc": 0.99473954,
+    "ece": 0.0030861773765303857,
+    "nll": 0.09110758199595319,
+    "brier": 0.02568463524366207,
+    "tn": 9698,
+    "fp": 302,
+    "fn": 366,
+    "tp": 9634,
+    "loss": 0.091107581949234
+  },
+  "official_test_calibrated": {
+    "n": 20000,
+    "accuracy": 0.9666,
+    "precision": 0.9696054750402576,
+    "recall": 0.9634,
+    "f1": 0.9664927768860353,
+    "macro_f1": 0.9665996579804977,
+    "auc": 0.99473951,
+    "ece": 0.002218715779443917,
+    "nll": 0.0909167204355605,
+    "brier": 0.025677454972880157,
+    "tn": 9698,
+    "fp": 302,
+    "fn": 366,
+    "tp": 9634,
+    "temperature": 1.031216383990255
+  },
+  "official_test_policy": {
+    "tau": 0.81,
+    "coverage": 0.93825,
+    "review_rate": 0.06174999999999997,
+    "accepted_accuracy": 0.9849187316813216,
+    "review_accuracy": 0.6882591093117408
+  },
+  "mirage": {
+    "mirage_2200_resized": {
+      "n": 2200,
+      "accuracy": 0.5004545454545455,
+      "precision": 0.5002273760800364,
+      "recall": 1.0,
+      "f1": 0.6668687481054865,
+      "macro_f1": 0.33434263926618557,
+      "auc": 0.5081896694214876,
+      "ece": 0.4996185403510742,
+      "nll": 13.74246491699379,
+      "brier": 0.49944145160012776,
+      "tn": 1,
+      "fp": 1099,
+      "fn": 0,
+      "tp": 1100,
+      "loss": 77.47599254261364,
+      "subset": "mirage_2200",
+      "resize_mode": "center_crop_or_resize"
+    },
+    "mirage_2200_native_crop": {
+      "n": 2200,
+      "accuracy": 0.5013636363636363,
+      "precision": 0.5006979990693345,
+      "recall": 0.9781818181818182,
+      "f1": 0.662357648507233,
+      "macro_f1": 0.35463668698167905,
+      "auc": 0.49985826446280984,
+      "ece": 0.49389780160500757,
+      "nll": 12.502192167013503,
+      "brier": 0.49474610522345075,
+      "tn": 27,
+      "fp": 1073,
+      "fn": 24,
+      "tp": 1076,
+      "loss": 52.55871025541602,
+      "subset": "mirage_2200",
+      "resize_mode": "native_crop"
+    },
+    "mirage_224_full": {
+      "n": 12059,
+      "accuracy": 0.8839041379882245,
+      "precision": 0.8846281540504648,
+      "recall": 0.9990626171728534,
+      "f1": 0.938369431237894,
+      "macro_f1": 0.4698979823807159,
+      "auc": 0.5010005601384657,
+      "ece": 0.11590221314366035,
+      "nll": 3.166825335982391,
+      "brier": 0.11599018611074094,
+      "tn": 1,
+      "fp": 1390,
+      "fn": 10,
+      "tp": 10658,
+      "loss": 18.700817154159303,
+      "subset": "mirage_224",
+      "resize_mode": "center_crop_or_resize"
+    },
+    "mirage_jpeg70": {
+      "n": 2200,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "macro_f1": 0.3333333333333333,
+      "auc": 0.5095685950413225,
+      "ece": 0.4999989025535069,
+      "nll": 13.744355279688198,
+      "brier": 0.4999978061807575,
+      "tn": 0,
+      "fp": 1100,
+      "fn": 0,
+      "tp": 1100,
+      "loss": 76.73102450284091,
+      "subset": "mirage_jpeg70",
+      "resize_mode": "center_crop_or_resize"
+    },
+    "mirage_blur": {
+      "n": 2200,
+      "accuracy": 0.5045454545454545,
+      "precision": 0.502283105022831,
+      "recall": 1.0,
+      "f1": 0.668693009118541,
+      "macro_f1": 0.34335551356827954,
+      "auc": 0.5227512396694214,
+      "ece": 0.49551540496171703,
+      "nll": 13.154555409021825,
+      "brier": 0.495348284448324,
+      "tn": 10,
+      "fp": 1090,
+      "fn": 0,
+      "tp": 1100,
+      "loss": 27.86442026965763,
+      "subset": "mirage_blur",
+      "resize_mode": "center_crop_or_resize"
+    }
+  },
+  "latency": {
+    "gpu": {
+      "device": "gpu:0",
+      "input_size": 224,
+      "batch_size": 1,
+      "runs": 60,
+      "latency_ms_p50": 5.215650000081951,
+      "latency_ms_mean": 5.430811666686471,
+      "latency_ms_p95": 6.461480000689335
+    },
+    "cpu": {
+      "device": "cpu",
+      "input_size": 224,
+      "batch_size": 1,
+      "runs": 30,
+      "latency_ms_p50": 178.8169999999809,
+      "latency_ms_mean": 183.45005999999557,
+      "latency_ms_p95": 215.9786600000643
+    }
+  }
+}

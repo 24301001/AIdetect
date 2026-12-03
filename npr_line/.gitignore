@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.paddlehome/
+.cache/
+data/
+*.tmp
+# Keep final full-trained model weights (F_NPR_*) for G-line Gradio integration;
+# ignore intermediate HPO/ablation weights (N00-N12) and raw numpy logit dumps.
+experiments/N*/best.pdparams
+experiments/N*/last.pdparams
+experiments/*/official_test_logits.npz
+experiments/smoke*/
