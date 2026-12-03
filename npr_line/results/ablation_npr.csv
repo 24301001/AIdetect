@@ -1,0 +1,7 @@
+run_id,variable,arch,npr_mode,optimizer,lr,batch_size,weight_decay,label_smoothing,scheduler,augmentation,val_acc,val_precision,val_recall,val_f1,val_macro_f1,val_auc,val_ece,best_epoch,train_seconds,parameters,model_size_mb
+N10,architecture ablation 0: No-NPR RGB TruncResNet50,trunc_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.957649,0.952623,0.962012,0.957295,0.957647,0.992225,0.007084,6,456.04,1456066,5.5545
+N00,"baseline: canonical NPR-ResNet50 (AdamW, lr=2e-4, BS=64)",npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.934752,0.926524,0.942505,0.934446,0.93475,0.982987,0.011375,5,400.23,1456066,5.5545
+N08,NPR interpolation operator ablation (bilinear),npr_resnet50,bilinear,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.932219,0.929287,0.933676,0.931476,0.932211,0.981163,0.007782,6,422.26,1456066,5.5545
+N11,architecture improvement 1: MS-NPR (multi-scale residual),ms_npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.931814,0.927306,0.935113,0.931193,0.931808,0.981111,0.007129,6,521.25,1456603,5.5565
+N12,architecture improvement 2: MS-NPR + HighFreqGate + ECA,ms_npr_eca_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,basic,0.946707,0.943084,0.949281,0.946173,0.946702,0.988546,0.006122,6,902.55,1456655,5.5567
+N09,online JPEG+Blur degradation augmentation (p=0.3),npr_resnet50,nearest,AdamW,0.0002,64,0.0001,0.0,cosine,jpeg_blur,0.93465,0.933867,0.933676,0.933771,0.934639,0.982761,0.01123,6,451.05,1456066,5.5545

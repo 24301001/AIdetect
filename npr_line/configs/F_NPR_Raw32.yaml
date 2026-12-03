@@ -1,0 +1,25 @@
+dataset: cifake_raw32
+input_size: 32
+stem_mode: native32
+pretrained: true
+train_per_class: null
+val_per_class: null
+epochs: 15
+patience: 5
+batch_size: 128
+eval_batch_size: 256
+optimizer: AdamW
+lr: 0.0002
+weight_decay: 0.0001
+label_smoothing: 0.0
+scheduler: cosine
+momentum: 0.9
+class_weight: true
+use_amp: true
+num_workers: 0
+seed: 42
+run_id: F_NPR_Raw32
+variable: Full native 32x32 CIFAKE_raw ms_npr_eca_resnet50 (no 8x bicubic upsampling)
+arch: ms_npr_eca_resnet50
+npr_mode: nearest
+augmentation: basic

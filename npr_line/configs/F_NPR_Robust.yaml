@@ -1,0 +1,26 @@
+dataset: cifake_224
+input_size: 224
+stem_mode: standard
+pretrained: true
+train_per_class: null
+val_per_class: null
+epochs: 8
+patience: 3
+batch_size: 64
+eval_batch_size: 128
+optimizer: AdamW
+lr: 0.0004
+weight_decay: 0.0001
+label_smoothing: 0.0
+scheduler: cosine
+momentum: 0.9
+class_weight: true
+use_amp: true
+num_workers: 4
+seed: 42
+run_id: F_NPR_Robust
+variable: Full CIFAKE-224 improved ms_npr_eca_resnet50 + online JPEG/Blur aug
+arch: ms_npr_eca_resnet50
+npr_mode: nearest
+augmentation: jpeg_blur
+aug_prob: 0.35
