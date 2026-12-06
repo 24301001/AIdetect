@@ -41,7 +41,7 @@ The completed queue writes per-experiment configs, deterministic sample manifest
 
 ## Backup state
 
-- Local Git branch contains the CLIP migration implementation and result record.
-- Remote source files were synchronized through the Adapter checkpoint fix and resume-status change; the migration record and smoke report are synchronized separately.
-- The GitHub `origin` push was rejected by the automatic approval review because the external destination was not verified and the action needed explicit authorization. No code was pushed to `origin`.
+- Local Git branch `codex/clip-hpdps4` contains the CLIP migration implementation and result record.
+- GitHub backup branch: `https://github.com/24301001/AIdetect/tree/codex/clip-hpdps4`. It is not merged into `main`.
+- Remote source and documentation are synchronized in `/home/czc/tinyjudge-clip/code`; data, model, runtime, and run outputs remain on the HPDPS node.
 - The local `.venv312/` directory is untracked and is not part of the source backup.
