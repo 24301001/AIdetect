@@ -4,3 +4,4 @@ __pycache__/
 *.pdparams
 *.pkl
 features/
+!artifacts/hpdps/models/clip-vit-base-patch16.pdparams
