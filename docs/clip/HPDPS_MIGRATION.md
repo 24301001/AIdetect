@@ -18,6 +18,8 @@ Do not put SSH credentials in this repository or in experiment logs.
 - The conversion maps 200 tensors. A CPU forward pass on the converted checkpoint returned a finite `[1, 512]` embedding.
 - The remote CIFAKE loader smoke produced `[2, 3, 224, 224]` image tensors and labels and wrote the deterministic sample manifest.
 
+The same dataset and both model files are also stored in GitHub LFS under `artifacts/hpdps/` on branch `codex/clip-hpdps4` (4 objects, about 994 MB uploaded). To retrieve them after cloning, install Git LFS and run `git lfs pull`.
+
 ## GPU runtime
 
 HPDPS-4 has two NVIDIA H100 PCIe GPUs (compute capability 9.0). PaddlePaddle 2.6.2 from PyPI detects the GPUs but its CUDA kernels do not support this H100; a CLIP GPU forward failed with `cudaErrorNoKernelImageForDevice`. The working environment is `/home/czc/tinyjudge-clip/.venv-h100`, using the official PaddlePaddle GPU 3.3.0 CUDA 13.0 wheel and CUDA runtime dependencies. The CPU environment and older `.venv-gpu` remain separate.
@@ -43,5 +45,5 @@ The completed queue writes per-experiment configs, deterministic sample manifest
 
 - Local Git branch `codex/clip-hpdps4` contains the CLIP migration implementation and result record.
 - GitHub backup branch: `https://github.com/24301001/AIdetect/tree/codex/clip-hpdps4`. It is not merged into `main`.
-- Remote source and documentation are synchronized in `/home/czc/tinyjudge-clip/code`; data, model, runtime, and run outputs remain on the HPDPS node.
+- Remote source and documentation are synchronized in `/home/czc/tinyjudge-clip/code`; data, model, runtime, and run outputs remain on the HPDPS node as well as being available from GitHub LFS.
 - The local `.venv312/` directory is untracked and is not part of the source backup.
