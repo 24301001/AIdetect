@@ -1,0 +1,20 @@
+INFO: Could not find files for the given pattern(s).
+E:\desk\人工智能\AIdetect\.venv\lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+E:\Anaconda3\lib\site-packages\pandas\core\computation\expressions.py:21: UserWarning: Pandas requires version '2.8.4' or newer of 'numexpr' (version '2.8.3' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+E:\Anaconda3\lib\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+  from pandas.core import (
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1201 00:45:18.977473 47256 gpu_resources.cc:114] Please NOTE: device: 0, GPU Compute Capability: 8.9, Driver API Version: 12.6, Runtime API Version: 12.6
+W1201 00:45:22.214768 47256 gpu_resources.cc:243] WARNING: device: 0. The installed Paddle is compiled with CUDNN 9.9, but CUDNN version in your machine is 9.5, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+F05 epoch 1 step 0: loss=0.68274
+F05 epoch 1 step 50: loss=0.53406
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 epoch 1/2 val_acc=0.8945 val_f1=0.8945 seconds=14.3
+F05 epoch 2 step 0: loss=0.59412
+F05 epoch 2 step 50: loss=0.28710
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 epoch 2/2 val_acc=0.9102 val_f1=0.9101 seconds=13.2

@@ -1,0 +1,20 @@
+{
+  "run_id": "F04",
+  "status": "completed",
+  "scope": "pilot",
+  "epochs_completed": 2,
+  "best_epoch": 2,
+  "best_val_acc": 0.90625,
+  "training_seconds": 33.9402211,
+  "train_images": 1024,
+  "val_images": 256,
+  "parameter_count": 23584610,
+  "checkpoint": "E:\\desk\\人工智能\\AIdetect\\experiments\\pilot_20261201\\runs\\F04\\best.pdparams",
+  "checkpoint_sha256": "418e36db5d83c8f76f21db77d976892ed2bcec213894ef876e6d1935d70ce561",
+  "config_hash": "a08f4a4910feed5fdd24bc1bcc112bd0e403569cba056515f9d850afa6d95792",
+  "controlled_factors_hash": "d9c7b271325151d75b89a47097fcca84b7fd413deb7154276223bb1c5a35ca6c",
+  "split_hash": "916c54464e27ec4cab33fa5a11538f561831950744ee97de8f41de22f8f5348d",
+  "initial_state_sha256": "0d47fe604dcc3b5dcbaa3b8f57f314aeb9fb98011c757709f41c47c21a99a7f4",
+  "split_authority": "hjy_team_manifest",
+  "official_test_used": false
+}

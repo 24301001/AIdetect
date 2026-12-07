@@ -1,0 +1,38 @@
+# One shared recipe; experiment aug is the only F04/F05 treatment difference.
+seed: 42
+model_id: ResNet50_vd
+pretrained: artifacts/pretrained/ResNet50_vd_pretrained.pdparams
+data:
+  resize_short: 256
+  crop_size: 224
+  hflip: false
+  corruption_stage: resized
+train:
+  epochs: 10
+  batch_size: 32
+  workers: 0
+  head_lr: 0.0003
+  backbone_lr_multiplier: 0.1
+  weight_decay: 0.0001
+  optimizer: AdamW
+  scheduler: cosine
+  amp: false
+  # Equal fixed budget. Best checkpoint is selected using val_select accuracy.
+  early_stopping: false
+experiments:
+  F04: null
+  F05:
+    jpeg_probability: 0.5
+    blur_probability: 0.5
+    jpeg_quality_min: 30
+    jpeg_quality_max: 100
+    blur_sigma_min: 0.0
+    blur_sigma_max: 3.0
+evaluation:
+  stages: [resized, native]
+  jpeg_qualities: [95, 75, 50, 30]
+  blur_sigmas: [0.5, 1.0, 2.0]
+  combined:
+    jpeg_quality: 50
+    blur_sigma: 1.0
+

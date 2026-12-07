@@ -1,0 +1,14 @@
+{
+  "model_id": "ResNet50_vd",
+  "output_classes": 2,
+  "parameter_count": 23584610,
+  "conv2d_count_including_projection": 55,
+  "linear_count": 1,
+  "bottleneck_blocks": 16,
+  "stage_depths": [
+    3,
+    4,
+    6,
+    3
+  ]
+}

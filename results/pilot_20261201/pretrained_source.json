@@ -1,0 +1,8 @@
+{
+  "url": "https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/legendary_models/ResNet50_vd_pretrained.pdparams",
+  "source": "https://github.com/PaddlePaddle/PaddleClas/blob/release/2.6/ppcls/arch/backbone/legendary_models/resnet.py",
+  "sha256": "f00a06ec8b7694629b429a60a33599f6746cd7ec4c7b2527c25a191bb805f8e3",
+  "bytes": 155313895,
+  "expected_digest_verified": false,
+  "note": "Downloaded digest records local bytes; upstream does not publish a digest here."
+}

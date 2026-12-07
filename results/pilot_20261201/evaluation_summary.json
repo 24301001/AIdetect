@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "rows": 34,
+  "elapsed_seconds": 60.172196400000004,
+  "pair_controls_verified": true,
+  "plan_sha256": "99c96b1bec5e69b71adc9cd86de0e4dc6de32da86f25ce4934d52bdbf3a02706",
+  "csv_sha256": "6bf3ef0f4107aaa6d1d00eba129350b392d25d653948ff70622dd1fc1fbd8759"
+}

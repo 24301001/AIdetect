@@ -1,0 +1,35 @@
+{
+  "zip": "E:\\desk\\人工智能\\cifake-real-and-ai-generated-synthetic-images.zip",
+  "zip_sha256": "4ac21387401c8a7899e8317e7c8f37c74276d40595c83ad87381e9a890321230",
+  "raw_images": 120000,
+  "used_images": 118702,
+  "counts": {
+    "train": {
+      "REAL": 40000,
+      "FAKE": 38961
+    },
+    "val_select": {
+      "REAL": 5000,
+      "FAKE": 4870
+    },
+    "val_calib": {
+      "REAL": 2500,
+      "FAKE": 2435
+    },
+    "val_policy": {
+      "REAL": 2500,
+      "FAKE": 2436
+    },
+    "official_test": {
+      "REAL": 10000,
+      "FAKE": 10000
+    }
+  },
+  "cross_split_byte_duplicates": 0,
+  "official_test_internal_duplicates": 38,
+  "split_authority": "hjy_team_manifest",
+  "team_manifest_sha256": "965633759b4a83a15ea2b9b779ef8b1e60b192a1d3edd2c7c6bfb461e4c50d5a",
+  "manifest_sha256": "916c54464e27ec4cab33fa5a11538f561831950744ee97de8f41de22f8f5348d",
+  "seed": 42,
+  "note": "Exact-byte hash audit does not exclude semantic near duplicates. Official test retained unchanged."
+}

@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "model_id": "ResNet50_vd",
+  "split_authority": "hjy_team_manifest",
+  "data": {
+    "resize_short": 256,
+    "crop_size": 224,
+    "hflip": false,
+    "corruption_stage": "resized"
+  },
+  "train": {
+    "epochs": 2,
+    "batch_size": 16,
+    "workers": 0,
+    "head_lr": 0.0003,
+    "backbone_lr_multiplier": 0.1,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "amp": false,
+    "early_stopping": false
+  },
+  "pretrained_sha256": "f00a06ec8b7694629b429a60a33599f6746cd7ec4c7b2527c25a191bb805f8e3",
+  "manifest_sha256": "916c54464e27ec4cab33fa5a11538f561831950744ee97de8f41de22f8f5348d",
+  "initial_state_sha256": "0d47fe604dcc3b5dcbaa3b8f57f314aeb9fb98011c757709f41c47c21a99a7f4",
+  "train_samples_sha256": "3ac8909126e2f194e9fbc3002ad3c82eb2b05e31ebda448ff7e414c6399a7ba3",
+  "val_samples_sha256": "9aadfb54e8e469ee28aeb2c2fd206d34a5c96a6d3ab01ac478d1f46f9dde7a2d",
+  "source_identity": {
+    "zip_sha256": "4ac21387401c8a7899e8317e7c8f37c74276d40595c83ad87381e9a890321230"
+  },
+  "implementation_sha256": "892058d887e0d413dab4dc056d58d375335f4ba182324bed1a235d2d62d1a4c3",
+  "device": "gpu:0",
+  "paddle_version": "3.2.2",
+  "numpy_version": "1.24.4",
+  "pillow_version": "11.3.0",
+  "scipy_version": "1.9.1",
+  "sklearn_version": "1.6.1"
+}

@@ -1,0 +1,112 @@
+INFO: Could not find files for the given pattern(s).
+E:\desk\人工智能\AIdetect\.venv\lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+E:\Anaconda3\lib\site-packages\pandas\core\computation\expressions.py:21: UserWarning: Pandas requires version '2.8.4' or newer of 'numexpr' (version '2.8.3' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+E:\Anaconda3\lib\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+  from pandas.core import (
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1201 00:46:08.878033 39008 gpu_resources.cc:114] Please NOTE: device: 0, GPU Compute Capability: 8.9, Driver API Version: 12.6, Runtime API Version: 12.6
+W1201 00:46:09.304358 39008 gpu_resources.cc:243] WARNING: device: 0. The installed Paddle is compiled with CUDNN 9.9, but CUDNN version in your machine is 9.5, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized clean: n=256 acc=0.9062 macro_f1=0.9062
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized jpeg_q95: n=256 acc=0.8203 macro_f1=0.8178
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized jpeg_q75: n=256 acc=0.8047 macro_f1=0.8046
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized jpeg_q50: n=256 acc=0.7930 macro_f1=0.7926
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized jpeg_q30: n=256 acc=0.7344 macro_f1=0.7342
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized blur_s0.5: n=256 acc=0.9023 macro_f1=0.9023
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized blur_s1: n=256 acc=0.9102 macro_f1=0.9101
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized blur_s2: n=256 acc=0.8633 macro_f1=0.8622
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 resized blur_jpeg: n=256 acc=0.7852 macro_f1=0.7849
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native jpeg_q95: n=256 acc=0.9023 macro_f1=0.9021
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native jpeg_q75: n=256 acc=0.9102 macro_f1=0.9101
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native jpeg_q50: n=256 acc=0.8945 macro_f1=0.8941
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native jpeg_q30: n=256 acc=0.8633 macro_f1=0.8625
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native blur_s0.5: n=256 acc=0.7695 macro_f1=0.7575
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native blur_s1: n=256 acc=0.6133 macro_f1=0.5703
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native blur_s2: n=256 acc=0.5508 macro_f1=0.5256
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F04 native blur_jpeg: n=256 acc=0.5781 macro_f1=0.5022
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized clean: n=256 acc=0.9102 macro_f1=0.9101
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized jpeg_q95: n=256 acc=0.8672 macro_f1=0.8671
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized jpeg_q75: n=256 acc=0.8672 macro_f1=0.8668
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized jpeg_q50: n=256 acc=0.8906 macro_f1=0.8903
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized jpeg_q30: n=256 acc=0.8516 macro_f1=0.8507
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized blur_s0.5: n=256 acc=0.9180 macro_f1=0.9180
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized blur_s1: n=256 acc=0.9180 macro_f1=0.9180
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized blur_s2: n=256 acc=0.8867 macro_f1=0.8864
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 resized blur_jpeg: n=256 acc=0.8828 macro_f1=0.8822
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native jpeg_q95: n=256 acc=0.8906 macro_f1=0.8904
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native jpeg_q75: n=256 acc=0.9062 macro_f1=0.9062
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native jpeg_q50: n=256 acc=0.8711 macro_f1=0.8704
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native jpeg_q30: n=256 acc=0.8867 macro_f1=0.8866
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native blur_s0.5: n=256 acc=0.7969 macro_f1=0.7888
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native blur_s1: n=256 acc=0.5977 macro_f1=0.5269
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native blur_s2: n=256 acc=0.5742 macro_f1=0.5728
+E:\Anaconda3\lib\site-packages\sklearn\metrics\_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+F05 native blur_jpeg: n=256 acc=0.5391 macro_f1=0.4200

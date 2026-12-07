@@ -1,0 +1,6 @@
+# Preserve bytes covered by source and experiment SHA256 records on every OS.
+src/** -text
+results/** -text
+*.png binary
+*.pdparams binary
+*.zip binary

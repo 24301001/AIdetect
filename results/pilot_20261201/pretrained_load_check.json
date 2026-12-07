@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "pretrained_sha256": "f00a06ec8b7694629b429a60a33599f6746cd7ec4c7b2527c25a191bb805f8e3",
+  "initial_state_sha256": "0d47fe604dcc3b5dcbaa3b8f57f314aeb9fb98011c757709f41c47c21a99a7f4",
+  "output_shape": [
+    2,
+    2
+  ],
+  "finite_backward": true,
+  "same_seed_same_initialization": true,
+  "loss_on_random_tensor": 0.6349826455116272,
+  "load_report": {
+    "backbone_tensors_loaded": 275,
+    "head_reinitialized": [
+      "fc.weight",
+      "fc.bias"
+    ]
+  },
+  "environment": {
+    "python": "3.9.13",
+    "paddle": "3.2.2",
+    "numpy": "1.24.4",
+    "pillow": "11.3.0",
+    "scipy": "1.9.1",
+    "sklearn": "1.6.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "device": "gpu:0",
+    "cuda_build": "12.6",
+    "git_head": "a5b6bc5c93bb8a8be99726275455904c7441e0ed",
+    "determinism": "fixed RNG streams + deterministic cuDNN; bitwise cross-hardware identity not guaranteed"
+  },
+  "note": "This is a load/gradient smoke test, not a trained model or accuracy result."
+}

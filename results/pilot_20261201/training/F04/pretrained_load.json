@@ -1,0 +1,7 @@
+{
+  "backbone_tensors_loaded": 275,
+  "head_reinitialized": [
+    "fc.weight",
+    "fc.bias"
+  ]
+}

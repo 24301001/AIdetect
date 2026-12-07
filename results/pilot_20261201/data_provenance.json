@@ -1,0 +1,20 @@
+{
+  "release_url": "https://github.com/24301001/AIdetect/releases/tag/dataset-2026-11-28",
+  "assets": [
+    {
+      "name": "TinyJudge_CIFAKE_224.zip.part1of2",
+      "size": 1895825408,
+      "digest": "sha256:5d68de61d88d4cdba06172e4602208df09025280d24ec04533541545cae49be5",
+      "browser_download_url": "https://github.com/24301001/AIdetect/releases/download/dataset-2026-11-28/TinyJudge_CIFAKE_224.zip.part1of2"
+    },
+    {
+      "name": "TinyJudge_CIFAKE_224.zip.part2of2",
+      "size": 1820667299,
+      "digest": "sha256:b3b653181d0ff07830121f20ac96434938cd4953ff19cd9d14139c9b70b1fd11",
+      "browser_download_url": "https://github.com/24301001/AIdetect/releases/download/dataset-2026-11-28/TinyJudge_CIFAKE_224.zip.part2of2"
+    }
+  ],
+  "downloaded_bytes": 23703601,
+  "manifest_sha256": "965633759b4a83a15ea2b9b779ef8b1e60b192a1d3edd2c7c6bfb461e4c50d5a",
+  "verification": "HTTP range extraction; full 3.7 GB archive checksum not verified"
+}

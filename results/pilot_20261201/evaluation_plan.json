@@ -1,0 +1,119 @@
+{
+  "split": "val_select",
+  "scope": "pilot",
+  "sample_ids_sha256": "3e86d955cb6c8c79b269966105cfe259d4d2c0b42c6b2db0294d7d4fbac3f06e",
+  "manifest_sha256": "916c54464e27ec4cab33fa5a11538f561831950744ee97de8f41de22f8f5348d",
+  "n": 256,
+  "conditions": [
+    {
+      "condition": "clean",
+      "stage": "resized",
+      "jpeg_quality": null,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q95",
+      "stage": "resized",
+      "jpeg_quality": 95,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q75",
+      "stage": "resized",
+      "jpeg_quality": 75,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q50",
+      "stage": "resized",
+      "jpeg_quality": 50,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q30",
+      "stage": "resized",
+      "jpeg_quality": 30,
+      "blur_sigma": null
+    },
+    {
+      "condition": "blur_s0.5",
+      "stage": "resized",
+      "jpeg_quality": null,
+      "blur_sigma": 0.5
+    },
+    {
+      "condition": "blur_s1",
+      "stage": "resized",
+      "jpeg_quality": null,
+      "blur_sigma": 1.0
+    },
+    {
+      "condition": "blur_s2",
+      "stage": "resized",
+      "jpeg_quality": null,
+      "blur_sigma": 2.0
+    },
+    {
+      "condition": "blur_jpeg",
+      "stage": "resized",
+      "jpeg_quality": 50,
+      "blur_sigma": 1.0
+    },
+    {
+      "condition": "jpeg_q95",
+      "stage": "native",
+      "jpeg_quality": 95,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q75",
+      "stage": "native",
+      "jpeg_quality": 75,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q50",
+      "stage": "native",
+      "jpeg_quality": 50,
+      "blur_sigma": null
+    },
+    {
+      "condition": "jpeg_q30",
+      "stage": "native",
+      "jpeg_quality": 30,
+      "blur_sigma": null
+    },
+    {
+      "condition": "blur_s0.5",
+      "stage": "native",
+      "jpeg_quality": null,
+      "blur_sigma": 0.5
+    },
+    {
+      "condition": "blur_s1",
+      "stage": "native",
+      "jpeg_quality": null,
+      "blur_sigma": 1.0
+    },
+    {
+      "condition": "blur_s2",
+      "stage": "native",
+      "jpeg_quality": null,
+      "blur_sigma": 2.0
+    },
+    {
+      "condition": "blur_jpeg",
+      "stage": "native",
+      "jpeg_quality": 50,
+      "blur_sigma": 1.0
+    }
+  ],
+  "frozen_before_official_test": false,
+  "checkpoints": {
+    "F04": "418e36db5d83c8f76f21db77d976892ed2bcec213894ef876e6d1935d70ce561",
+    "F05": "2dbf5014fbb255da34c5cdb4895e18336e6bc02443d188955fe6244bcf0dd5a3"
+  },
+  "controlled_factors_hash": "d9c7b271325151d75b89a47097fcca84b7fd413deb7154276223bb1c5a35ca6c",
+  "device": "gpu:0",
+  "runs_root": "E:\\desk\\人工智能\\AIdetect\\experiments\\pilot_20261201\\runs"
+}
